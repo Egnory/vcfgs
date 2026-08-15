@@ -3,8 +3,7 @@ class ComicWalker extends ComicSource {
   key = "comic_walker";
   version = "1.0.0";
   minAppVersion = "1.6.0";
-  url =
-    "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/comic_walker.js";
+  url = "https://cdn.jsdelivr.net/gh/CainSkylark/vcfgs@main/comic_walker.js";
 
   api_key = "ytBrdQ2ZYdRQguqEusVLxQVUgakNnVht";
 
@@ -121,24 +120,24 @@ class ComicWalker extends ComicSource {
         result["注目作品"] = attention;
 
         for (const pickup of res.resources.pickup_comics) {
-            const comics = pickup.comics.map((item) =>
-                new Comic({
-                    id: item.id,
-                    title: item.title,
-                    cover: item.thumbnail_1x1 || "",
-                    tags: item.comic_labels?.map((l) => l.name) || [],
-                }),
-            );
-            result[pickup.name] = comics;
+          const comics = pickup.comics.map((item) =>
+            new Comic({
+              id: item.id,
+              title: item.title,
+              cover: item.thumbnail_1x1 || "",
+              tags: item.comic_labels?.map((l) => l.name) || [],
+            }),
+          );
+          result[pickup.name] = comics;
         }
 
         const newSerialization = res.resources.new_serialization_comics.map((item) =>
-            new Comic({
-                id: item.id,
-                title: item.title,
-                cover: item.thumbnail_1x1 || "",
-                tags: item.comic_labels?.map((l) => l.name) || [],
-            }),
+          new Comic({
+            id: item.id,
+            title: item.title,
+            cover: item.thumbnail_1x1 || "",
+            tags: item.comic_labels?.map((l) => l.name) || [],
+          }),
         );
         result["新連載"] = newSerialization;
 
@@ -151,8 +150,7 @@ class ComicWalker extends ComicSource {
   search = {
     load: async (keyword, _, page) => {
       const res = await this.request(
-        `${this.api_base}/v1/search/comics?keyword=${keyword}&limit=20&offset=${
-          (page - 1) * 20
+        `${this.api_base}/v1/search/comics?keyword=${keyword}&limit=20&offset=${(page - 1) * 20
         }`,
         this.headers,
       );
@@ -226,10 +224,10 @@ class ComicWalker extends ComicSource {
       for (const ep of episodes.resources) {
         let canRent = false;
         const plans = (ep.plans || []).filter((plan) =>
-      plan.type !== "paid"
+          plan.type !== "paid"
         );
         if (Array.isArray(plans) && plans.length > 0) {
-      canRent = true;
+          canRent = true;
         }
         const title = canRent ? ep.title : `❌ ${ep.title}`;
         chapters.set(ep.id, title);
@@ -342,7 +340,7 @@ class ComicWalker extends ComicSource {
       return {
         url: cleanUrl,
         headers: this.headers,
-        onResponse: async (buffer)  => {
+        onResponse: async (buffer) => {
           return await compute(onResponseScript, buffer);
         }
       };

@@ -5,7 +5,7 @@ class Zaimanhua extends ComicSource {
   version = "1.0.2";
   minAppVersion = "1.0.0";
   url =
-    "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/zaimanhua.js";
+    "https://cdn.jsdelivr.net/gh/CainSkylark/vcfgs@main/zaimanhua.js";
 
   // 初始化请求头
   init() {
@@ -397,13 +397,12 @@ class Zaimanhua extends ComicSource {
       const data = JSON.parse(res.body).data.data;
       return { images: data.page_url_hd || data.page_url };
     },
-    
+
     loadComments: async (comicId, subId, page, replyTo) => {
       try {
         // 构建请求URL
         const url = this.buildUrl(
-          `comment/list?page=${page}&size=30&type=4&objId=${
-            subId || comicId
+          `comment/list?page=${page}&size=30&type=4&objId=${subId || comicId
           }&sortBy=1`
         );
         const res = await Network.get(url, this.headers);
@@ -440,8 +439,8 @@ class Zaimanhua extends ComicSource {
           // 过滤回复评论
           const filteredIds = replyTo
             ? validIds.filter(
-                (id) => data.commentList[id]?.to_comment_id == replyTo
-              )
+              (id) => data.commentList[id]?.to_comment_id == replyTo
+            )
             : validIds;
 
           // 转换为评论对象
@@ -476,7 +475,7 @@ class Zaimanhua extends ComicSource {
         return { comments: [], maxPage: 0 };
       }
     },
-  
+
     // 发送评论, 返回任意值表示成功.
     sendComment: async (comicId, subId, content, replyTo) => {
       if (!replyTo) {

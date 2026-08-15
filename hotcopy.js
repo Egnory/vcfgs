@@ -3,7 +3,7 @@ class HotCopy extends ComicSource {
   key = 'hotcopy'
   version = '1.0.0'
   minAppVersion = '1.6.0'
-  url = 'https://cdn.jsdelivr.net/gh/your-repo/hotcopy.js'
+  url = 'https://cdn.jsdelivr.net/gh/CainSkylark/vcfgs/hotcopy.js'
 
   static defaultHotUrl = 'mapi.hotmangasd.com'
   static defaultCopyUrl = 'api.copy3000.com'
@@ -260,7 +260,7 @@ class HotCopy extends ComicSource {
         const favRes = await this.hotApi(`api/v3/comic2/${id}/query`)
         const favData = JSON.parse(favRes.body)
         isFavorite = favData.results.collect != null
-      } catch (_) {}
+      } catch (_) { }
 
       let title = comicData.name
       let cover = comicData.cover
