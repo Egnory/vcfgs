@@ -1,18 +1,18 @@
 class HotCopy extends ComicSource {
   name = '烤贝'
   key = 'hotcopy'
-  version = '1.0.1'
+  version = '1.0.2'
   minAppVersion = '1.6.0'
   url = 'https://cdn.jsdelivr.net/gh/CainSkylark/vcfgs/hotcopy.js'
 
-  static defaultHotUrl = 'mapi.hotmangasd.com'
+  static defaultHotUrl = 'api.manga2026.xyz'
   static defaultCopyUrl = 'api.copy4000.com'
   static defaultQuality = '1500'
   static defaultRegion = '0'
 
   init = () => (this.author_path_word_dict = {})
 
-  copyApi = async (url) =>
+  copyApi = async url =>
     await Network.get(`https://${this.loadSetting('copy_base_url') || HotCopy.defaultCopyUrl}/${url}`, {
       region: this.loadSetting('copy_region') || HotCopy.defaultRegion,
       version: '2026.06.22',
@@ -38,7 +38,7 @@ class HotCopy extends ComicSource {
 
   parseComic(comic) {
     if (comic.comic) comic = comic.comic
-    let tags = comic.theme ? comic.theme.map((tag) => tag.name.name) : []
+    let tags = comic.theme ? comic.theme.map(tag => tag.name.name) : []
     let author = Array.isArray(comic.author) && comic.author.length > 0 ? comic.author[0].name : null
     return { id: comic.path_word, title: comic.name, subTitle: author, cover: comic.cover, tags: tags, description: comic.datetime_updated }
   }
@@ -156,7 +156,7 @@ class HotCopy extends ComicSource {
       if (category === '排行' || param === 'ranking') category_url = `api/v3/ranks?limit=30&offset=${(page - 1) * 30}&_update=true&type=1&audience_type=${options[0]}&date_type=${options[1]}`
       else {
         if (category !== undefined && category !== null) param = HotCopy.category_param_dict[category] || ''
-        options = options.map((e) => e.replace('*', '-'))
+        options = options.map(e => e.replace('*', '-'))
         category_url = `api/v3/comics?limit=30&offset=${(page - 1) * 30}&ordering=${options[1]}&theme=${param}&top=${options[0]}`
       }
       const response = await this.copyApi(category_url)
@@ -219,7 +219,7 @@ class HotCopy extends ComicSource {
   }
 
   comic = {
-    loadInfo: async (id) => {
+    loadInfo: async id => {
       const comicRes = await this.hotApi(`api/v3/comic2/${id}?in_mainland=true&platform=3`)
       if (comicRes.status !== 200) throw new Error(`热辣详情加载失败: HTTP ${comicRes.status}`)
 
@@ -236,7 +236,7 @@ class HotCopy extends ComicSource {
             const res = await this.hotApi(`api/v3/comic/${id}/group/${path}/chapters?limit=${limit}&offset=${offset}`)
             if (res.status !== 200) throw new Error(`章节获取失败: HTTP ${res.status}`)
             const data = JSON.parse(res.body)
-            data.results.list.forEach((e) => eps.set(e.uuid, `${e.name} ${e.datetime_created.replaceAll('-', '/')}`))
+            data.results.list.forEach(e => eps.set(e.uuid, `${e.name} ${e.datetime_created.replaceAll('-', '/')}`))
             offset += limit
             if (offset >= data.results.total) break
           }
@@ -264,10 +264,10 @@ class HotCopy extends ComicSource {
 
       let title = comicData.name
       let cover = comicData.cover
-      let authors = comicData.author.map((e) => e.name)
+      let authors = comicData.author.map(e => e.name)
       if (Object.keys(this.author_path_word_dict).length > 100) this.author_path_word_dict = {}
-      comicData.author.forEach((e) => (this.author_path_word_dict[e.name] = e.path_word))
-      let tags = comicData.theme.map((e) => e?.name).filter((name) => name !== undefined && name !== null)
+      comicData.author.forEach(e => (this.author_path_word_dict[e.name] = e.path_word))
+      let tags = comicData.theme.map(e => e?.name).filter(name => name !== undefined && name !== null)
       let updateTime = comicData.datetime_updated ? comicData.datetime_updated : ''
       let description = comicData.brief
       let status = comicData.status.display
@@ -289,8 +289,8 @@ class HotCopy extends ComicSource {
       if (res.status !== 200) throw new Error(`图片加载失败: HTTP ${res.status}`)
 
       const data = JSON.parse(res.body)
-      let imagesUrls = data.results.chapter.contents.map((e) => e.url)
-      let hdImagesUrls = imagesUrls.map((url) => url.replace(/\.jpg\.h\d+x\.jpg$/, `.jpg.h${this.loadSetting('hot_image_quality') || HotCopy.defaultQuality}x.jpg`))
+      let imagesUrls = data.results.chapter.contents.map(e => e.url)
+      let hdImagesUrls = imagesUrls.map(url => url.replace(/\.jpg\.h\d+x\.jpg$/, `.jpg.h${this.loadSetting('hot_image_quality') || HotCopy.defaultQuality}x.jpg`))
       return { images: hdImagesUrls }
     },
 
@@ -298,7 +298,7 @@ class HotCopy extends ComicSource {
       const res = await this.copyApi(`api/v3/roasts?chapter_id=${epId}&limit=20&offset=${(page - 1) * 20}`, false)
       const data = JSON.parse(res.body)
       let total = data.results.total
-      return { maxPage: (total - (total % 20)) / 20 + 1, comments: data.results.list.map((e) => ({ userName: e.user_name, avatar: e.user_avatar, content: e.comment, time: e.create_at })) }
+      return { maxPage: (total - (total % 20)) / 20 + 1, comments: data.results.list.map(e => ({ userName: e.user_name, avatar: e.user_avatar, content: e.comment, time: e.create_at })) }
     },
 
     onClickTag: (namespace, tag) => {
