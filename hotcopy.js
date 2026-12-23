@@ -1,12 +1,12 @@
 class HotCopy extends ComicSource {
   name = '烤贝'
   key = 'hotcopy'
-  version = '1.0.2'
+  version = '1.0.3'
   minAppVersion = '1.6.0'
   url = 'https://cdn.jsdelivr.net/gh/CainSkylark/vcfgs/hotcopy.js'
 
   static defaultHotUrl = 'api.manga2026.xyz'
-  static defaultCopyUrl = 'api.copy4000.com'
+  static defaultCopyUrl = 'api.copy5000.com'
   static defaultQuality = '1500'
   static defaultRegion = '0'
 
